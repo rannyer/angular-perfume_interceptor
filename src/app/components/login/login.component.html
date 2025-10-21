@@ -1,0 +1,34 @@
+<div class="login-container">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="group">
+            <label for="login">Usuario</label>
+            <input type="text" id="login" formControlName="login" placeholder="Digite seu login">
+            @if (form.get('login')?.touched && form.get('login')?.invalid) {
+            <div class="error">
+                LOGIN OBRIGATÓRIO
+            </div>
+            }
+        </div>
+
+        <div class="group">
+            <label for="password">Usuario</label>
+            <input type="password" id="password" formControlName="password" placeholder="Digite seu password">
+            @if (form.get('password')?.touched && form.get('password')?.invalid) {
+            <div class="error">
+                A senha é obrigatória (minimio 2 caracteres)
+            </div>
+            }
+        </div>
+        <div class="remember">
+            <label for="">
+                <input type="checkbox" formControlName="remember">
+                Lembrar de mim
+            </label>
+        </div>
+        <button type="submit" >
+            {{loading() ? 'Entrand...':'Entrar'}}
+        </button>
+    
+
+    </form>
+</div>
