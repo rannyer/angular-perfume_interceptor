@@ -1,4 +1,5 @@
 <div class="login-container">
+    <button (click)="logout()"></button>
     <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="group">
             <label for="login">Usuario</label>
@@ -32,3 +33,4 @@
 
     </form>
 </div>
+

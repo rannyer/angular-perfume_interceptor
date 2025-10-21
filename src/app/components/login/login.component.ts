@@ -24,8 +24,6 @@ export class LoginComponent {
     })
 
   }
-  
-
 
 
   submit(){
@@ -41,6 +39,9 @@ export class LoginComponent {
     this.loading.set(true)
     this.auth.login(data, remember!)
 
+  }
+  logout(){
+    this.auth.logout()
   }
 
   

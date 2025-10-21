@@ -15,9 +15,14 @@ export class AuthService {
       .subscribe({
         next: (res) => {
           this.tokenSignal.set(res.token)
-          // if(remember){
-          //   localStorage.setItem('token')
-          // }
+
+          if(remember){
+            localStorage.setItem('jwt-token', res.token)
+            console.log("TOKEN SALVO NO LOCAL STORAGE")
+          }else{
+            console.log("TOKEN mantido em memória")
+          }
+
           console.log(this.tokenSignal())
         },
         error:(err)=> console.error("Erro no login", err)
@@ -25,10 +30,11 @@ export class AuthService {
   }
 
   getToken():string | null{
-    return this.tokenSignal()
+    return this.tokenSignal() || localStorage.getItem('jwt-token')
   }
 
   logout(){
     this.tokenSignal.set(null)
+    localStorage.removeItem('jwt-token')
   }
 }
